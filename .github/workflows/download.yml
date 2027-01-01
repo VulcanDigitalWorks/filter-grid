@@ -1,0 +1,25 @@
+name: Build download
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: download
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the project and attach it to the Download release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ github.event.repository.name }}
+        run: |
+          git archive --format=zip --prefix="$NAME/" --output="$NAME.zip" HEAD
+          gh release view download > /dev/null 2>&1 || gh release create download --title "Download" --notes "The latest version, ready to install."
+          gh release upload download "$NAME.zip" --clobber

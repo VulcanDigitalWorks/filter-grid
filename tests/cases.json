@@ -1,0 +1,22 @@
+{
+	"items": [
+		{ "id": "knee", "text": "knee replacement new joint surgery downtown", "terms": { "body": [ "knee" ], "care": [ "surgery" ] } },
+		{ "id": "therapy", "text": "physical therapy stronger movement", "terms": { "body": [ "knee", "shoulder" ], "care": [ "therapy" ] } },
+		{ "id": "cuff", "text": "rotator cuff repair surgery", "terms": { "body": [ "shoulder" ], "care": [ "surgery" ] } },
+		{ "id": "visit", "text": "first visit", "terms": { "body": [], "care": [] } }
+	],
+	"cases": [
+		{ "name": "no choices shows everything", "chosen": {}, "search": "", "expect": [ "knee", "therapy", "cuff", "visit" ] },
+		{ "name": "an empty group is ignored", "chosen": { "body": [] }, "search": "", "expect": [ "knee", "therapy", "cuff", "visit" ] },
+		{ "name": "two choices in one group widen the list", "chosen": { "body": [ "knee", "shoulder" ] }, "search": "", "expect": [ "knee", "therapy", "cuff" ] },
+		{ "name": "choices in two groups narrow the list", "chosen": { "body": [ "knee" ], "care": [ "surgery" ] }, "search": "", "expect": [ "knee" ] },
+		{ "name": "every search word must be found, in any order", "chosen": {}, "search": "surgery  repair", "expect": [ "cuff" ] },
+		{ "name": "search and choices work together", "chosen": { "body": [ "shoulder" ] }, "search": "therapy", "expect": [ "therapy" ] },
+		{ "name": "a group no item has matches nothing", "chosen": { "city": [ "dc" ] }, "search": "", "expect": [] }
+	],
+	"counts": [
+		{ "name": "a count ignores other choices in its own group", "chosen": { "body": [ "knee" ] }, "search": "", "group": "body", "slug": "shoulder", "expect": 2 },
+		{ "name": "a count respects the other groups", "chosen": { "care": [ "surgery" ] }, "search": "", "group": "body", "slug": "shoulder", "expect": 1 },
+		{ "name": "a count respects the search", "chosen": {}, "search": "movement", "group": "care", "slug": "surgery", "expect": 0 }
+	]
+}

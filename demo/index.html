@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filter Grid demo | Vulcan Digital Works Lab</title>
+<meta name="description" content="Search and filter a clinic's treatments by body part, type of care and office. A working demo of the Filter Grid WordPress plugin.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="lab.css">
+<link rel="stylesheet" href="../assets/filter-grid.css">
+<script type="module" src="../assets/filter-grid.js"></script>
+</head>
+<body>
+<header class="lab-header">
+<a href="https://vulcandigitalworks.github.io/vulcan-lab/"><img src="logo.svg" alt="Vulcan Digital Works Lab" width="194" height="60"></a>
+<a href="https://github.com/VulcanDigitalWorks/filter-grid">View code</a>
+</header>
+<main class="lab-main">
+<h1>Find a treatment</h1>
+<p class="lab-intro">Pick a body part, a type of care or an office and the list narrows as you go. The clinic and its treatments are made up.</p>
+<!-- The markup below is what the plugin printed on a WordPress 7.2 site, with the spacing tidied. -->
+<filter-grid class="filter-grid">
+<form class="filter-grid__form" method="get" toolname="filter_treatment" tooldescription="Search and filter the list of Treatments on this page." toolautosubmit>
+<div class="filter-grid__search">
+<label for="filter-grid-1-search">Search treatments</label>
+<input type="search" id="filter-grid-1-search" name="fg_search" value="" autocomplete="off">
+</div>
+<details class="filter-grid__filters">
+<summary>Filters</summary>
+<fieldset>
+<legend>Body part</legend>
+<label><input type="checkbox" name="fg_body-part[]" value="back"><span>Back</span><span class="filter-grid__count">2</span></label>
+<label><input type="checkbox" name="fg_body-part[]" value="foot-and-ankle"><span>Foot and ankle</span><span class="filter-grid__count">3</span></label>
+<label><input type="checkbox" name="fg_body-part[]" value="hand-and-wrist"><span>Hand and wrist</span><span class="filter-grid__count">2</span></label>
+<label><input type="checkbox" name="fg_body-part[]" value="hip"><span>Hip</span><span class="filter-grid__count">3</span></label>
+<label><input type="checkbox" name="fg_body-part[]" value="knee"><span>Knee</span><span class="filter-grid__count">4</span></label>
+<label><input type="checkbox" name="fg_body-part[]" value="shoulder"><span>Shoulder</span><span class="filter-grid__count">3</span></label>
+</fieldset>
+<fieldset>
+<legend>Type of care</legend>
+<label><input type="checkbox" name="fg_care-type[]" value="office-visit"><span>Office visit</span><span class="filter-grid__count">4</span></label>
+<label><input type="checkbox" name="fg_care-type[]" value="physical-therapy"><span>Physical therapy</span><span class="filter-grid__count">3</span></label>
+<label><input type="checkbox" name="fg_care-type[]" value="surgery"><span>Surgery</span><span class="filter-grid__count">5</span></label>
+</fieldset>
+<fieldset>
+<legend>Office</legend>
+<label><input type="checkbox" name="fg_office[]" value="hilltop"><span>Hilltop</span><span class="filter-grid__count">8</span></label>
+<label><input type="checkbox" name="fg_office[]" value="riverside"><span>Riverside</span><span class="filter-grid__count">8</span></label>
+</fieldset>
+</details>
+<button class="filter-grid__submit">Show results</button>
+</form>
+<div class="filter-grid__results">
+<div class="filter-grid__bar">
+<p role="status" data-text="Showing %1$d of %2$d">Showing 12 of 12</p>
+<a href="" data-reset hidden>Clear all</a>
+</div>
+<p class="filter-grid__empty" hidden>Nothing matches all of those choices. Try removing one.</p>
+<ul class="filter-grid__items" role="list">
+<li data-terms="{&quot;body-part&quot;:[&quot;knee&quot;],&quot;care-type&quot;:[&quot;surgery&quot;],&quot;office&quot;:[&quot;riverside&quot;]}" data-search="acl repair rebuilds a torn knee ligament through small openings. knee surgery riverside"><h3>ACL repair</h3><p>Rebuilds a torn knee ligament through small openings.</p><p class="filter-grid__terms">Knee, Surgery, Riverside</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;back&quot;],&quot;care-type&quot;:[&quot;office-visit&quot;],&quot;office&quot;:[&quot;hilltop&quot;,&quot;riverside&quot;]}" data-search="back pain visit an exam and a plan for pain that has lasted more than a few weeks. back office visit hilltop riverside"><h3>Back pain visit</h3><p>An exam and a plan for pain that has lasted more than a few weeks.</p><p class="filter-grid__terms">Back, Office visit, Hilltop, Riverside</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;foot-and-ankle&quot;,&quot;hip&quot;,&quot;knee&quot;],&quot;care-type&quot;:[&quot;physical-therapy&quot;],&quot;office&quot;:[&quot;hilltop&quot;]}" data-search="balance training guided practice that lowers the chance of a fall. foot and ankle hip knee physical therapy hilltop"><h3>Balance training</h3><p>Guided practice that lowers the chance of a fall.</p><p class="filter-grid__terms">Foot and ankle, Hip, Knee, Physical therapy, Hilltop</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;hand-and-wrist&quot;],&quot;care-type&quot;:[&quot;surgery&quot;],&quot;office&quot;:[&quot;hilltop&quot;]}" data-search="carpal tunnel release takes pressure off the nerve that causes numb fingers. hand and wrist surgery hilltop"><h3>Carpal tunnel release</h3><p>Takes pressure off the nerve that causes numb fingers.</p><p class="filter-grid__terms">Hand and wrist, Surgery, Hilltop</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;foot-and-ankle&quot;],&quot;care-type&quot;:[&quot;office-visit&quot;],&quot;office&quot;:[&quot;riverside&quot;]}" data-search="custom orthotics shoe inserts shaped to your feet. foot and ankle office visit riverside"><h3>Custom orthotics</h3><p>Shoe inserts shaped to your feet.</p><p class="filter-grid__terms">Foot and ankle, Office visit, Riverside</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;foot-and-ankle&quot;,&quot;hand-and-wrist&quot;],&quot;care-type&quot;:[&quot;office-visit&quot;],&quot;office&quot;:[&quot;hilltop&quot;,&quot;riverside&quot;]}" data-search="fracture care x-rays, casting and follow-up for broken bones. foot and ankle hand and wrist office visit hilltop riverside"><h3>Fracture care</h3><p>X-rays, casting and follow-up for broken bones.</p><p class="filter-grid__terms">Foot and ankle, Hand and wrist, Office visit, Hilltop, Riverside</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;hip&quot;],&quot;care-type&quot;:[&quot;surgery&quot;],&quot;office&quot;:[&quot;riverside&quot;]}" data-search="hip replacement replaces a worn joint, with a recovery plan set before surgery. hip surgery riverside"><h3>Hip replacement</h3><p>Replaces a worn joint, with a recovery plan set before surgery.</p><p class="filter-grid__terms">Hip, Surgery, Riverside</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;hip&quot;,&quot;knee&quot;,&quot;shoulder&quot;],&quot;care-type&quot;:[&quot;office-visit&quot;],&quot;office&quot;:[&quot;hilltop&quot;,&quot;riverside&quot;]}" data-search="joint injection medicine placed in the joint to calm swelling. hip knee shoulder office visit hilltop riverside"><h3>Joint injection</h3><p>Medicine placed in the joint to calm swelling.</p><p class="filter-grid__terms">Hip, Knee, Shoulder, Office visit, Hilltop, Riverside</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;knee&quot;],&quot;care-type&quot;:[&quot;surgery&quot;],&quot;office&quot;:[&quot;riverside&quot;]}" data-search="knee replacement replaces the worn surfaces of the knee. knee surgery riverside"><h3>Knee replacement</h3><p>Replaces the worn surfaces of the knee.</p><p class="filter-grid__terms">Knee, Surgery, Riverside</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;shoulder&quot;],&quot;care-type&quot;:[&quot;surgery&quot;],&quot;office&quot;:[&quot;hilltop&quot;]}" data-search="rotator cuff repair reattaches a torn shoulder tendon. shoulder surgery hilltop"><h3>Rotator cuff repair</h3><p>Reattaches a torn shoulder tendon.</p><p class="filter-grid__terms">Shoulder, Surgery, Hilltop</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;shoulder&quot;],&quot;care-type&quot;:[&quot;physical-therapy&quot;],&quot;office&quot;:[&quot;hilltop&quot;,&quot;riverside&quot;]}" data-search="shoulder therapy exercises that bring back reach and strength. shoulder physical therapy hilltop riverside"><h3>Shoulder therapy</h3><p>Exercises that bring back reach and strength.</p><p class="filter-grid__terms">Shoulder, Physical therapy, Hilltop, Riverside</p></li>
+<li data-terms="{&quot;body-part&quot;:[&quot;back&quot;],&quot;care-type&quot;:[&quot;physical-therapy&quot;],&quot;office&quot;:[&quot;hilltop&quot;]}" data-search="spine therapy hands-on care and core work for the back and neck. back physical therapy hilltop"><h3>Spine therapy</h3><p>Hands-on care and core work for the back and neck.</p><p class="filter-grid__terms">Back, Physical therapy, Hilltop</p></li>
+</ul>
+</div>
+</filter-grid>
+</main>
+</body>
+</html>

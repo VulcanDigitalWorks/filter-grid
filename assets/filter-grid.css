@@ -1,0 +1,64 @@
+/* Set these on .filter-grid, or any parent, to match a brand. */
+filter-grid {
+	--_accent: var(--filter-grid-accent, #a3300b);
+	--_line: var(--filter-grid-line, #cfd6de);
+	--_quiet: var(--filter-grid-quiet, #46505f);
+	--_surface: var(--filter-grid-surface, #fff);
+	--_radius: var(--filter-grid-radius, 10px);
+	display: block;
+	container: filter-grid / inline-size;
+}
+
+filter-grid [hidden] { display: none !important; }
+filter-grid :is(a, input, summary, button):focus-visible { outline: 3px solid var(--_accent); outline-offset: 3px; }
+
+.filter-grid__form { display: grid; gap: 1.25rem; align-content: start; margin-block-end: 2rem; }
+.filter-grid__search { display: grid; gap: .4rem; }
+.filter-grid__search label, .filter-grid legend, .filter-grid summary { font-weight: 700; }
+.filter-grid__search input {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 3.25rem;
+	padding: 0 1rem;
+	border: 2px solid var(--_quiet);
+	border-radius: var(--_radius);
+	background: var(--_surface);
+	color: inherit;
+	font: inherit;
+}
+
+.filter-grid summary { padding-block: .75rem; cursor: pointer; }
+.filter-grid fieldset { min-width: 0; margin: 0 0 1.5rem; padding: 0; border: 0; }
+.filter-grid legend { margin-block-end: .35rem; padding: 0; }
+.filter-grid fieldset label { display: grid; grid-template-columns: auto 1fr auto; gap: .7rem; align-items: center; min-height: 2.75rem; cursor: pointer; }
+.filter-grid fieldset input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--_accent); }
+.filter-grid fieldset label:has(:checked) { font-weight: 700; }
+.filter-grid__count { color: var(--_quiet); font-variant-numeric: tabular-nums; }
+.filter-grid__submit { min-height: 3.25rem; font: inherit; font-weight: 700; }
+filter-grid[data-ready] .filter-grid__submit { display: none; }
+
+.filter-grid__bar { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; align-items: baseline; justify-content: space-between; min-height: 2.25rem; }
+.filter-grid__bar p { margin: 0; }
+.filter-grid a { color: var(--_accent); text-underline-offset: .2em; }
+
+.filter-grid__items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+.filter-grid__items li { display: flex; flex-direction: column; gap: .75rem; margin: 0; padding: 1.5rem; border: 1px solid var(--_line); border-radius: var(--_radius); background: var(--_surface); }
+.filter-grid__items :is(h3, p) { margin: 0; }
+.filter-grid__items h3 { font-size: 1.3em; line-height: 1.2; }
+.filter-grid__items .filter-grid__terms { margin-block-start: auto; padding-block-start: .5rem; color: var(--_quiet); font-size: .9em; }
+
+/* The layout follows the space the grid is given, not the size of the screen. */
+@container filter-grid (min-width: 52rem) {
+	.filter-grid__form { float: inline-start; width: 15rem; }
+	.filter-grid__results { margin-inline-start: 18rem; }
+
+	/* With room to spare, the filters stay open and need no toggle. */
+	@supports selector(::details-content) {
+		.filter-grid summary { display: none; }
+		.filter-grid__filters::details-content { display: block; content-visibility: visible; block-size: auto; }
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	::view-transition-group(*) { animation-duration: .25s; }
+}

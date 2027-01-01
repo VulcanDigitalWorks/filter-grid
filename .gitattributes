@@ -1,0 +1,7 @@
+# Left out of the download.
+/.gitattributes export-ignore
+/.github export-ignore
+/.nojekyll export-ignore
+/index.html export-ignore
+/demo export-ignore
+/tests export-ignore
